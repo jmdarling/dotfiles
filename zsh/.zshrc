@@ -15,6 +15,10 @@ if command -v starship &> /dev/null; then
     eval "$(starship init zsh)"
 fi
 
+## Volta
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"
+
 ## Zoxide
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"
