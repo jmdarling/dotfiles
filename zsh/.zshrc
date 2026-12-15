@@ -1,5 +1,12 @@
 # Enable tooling.
 
+## mise
+if command -v mise &> /dev/null; then
+    eval "$(mise activate zsh)"
+elif [[ -x "$HOME/.local/bin/mise" ]]; then
+    eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
 ## FZF
 if command -v fzf &> /dev/null; then
     source <(fzf --zsh)
@@ -14,10 +21,6 @@ fi
 if command -v starship &> /dev/null; then
     eval "$(starship init zsh)"
 fi
-
-## Volta
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
 
 ## Zoxide
 if command -v zoxide &> /dev/null; then
