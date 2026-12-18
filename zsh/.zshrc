@@ -9,6 +9,9 @@ fi
 
 ## FZF
 if command -v fzf &> /dev/null; then
+    if [[ $FZF_DEFAULT_OPTS != *--color* ]]; then
+        export FZF_DEFAULT_OPTS="--color=16${FZF_DEFAULT_OPTS:+ $FZF_DEFAULT_OPTS}"
+    fi
     source <(fzf --zsh)
 fi
 
